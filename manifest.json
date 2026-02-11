@@ -1,0 +1,28 @@
+{
+  "name": "Marine Compass - 深江祭オリジナルアプリ",
+  "short_name": "Marine Compass",
+  "description": "神戸大学深江祭の会場マップ、クイズラリー、スケジュールを提供するオフライン対応アプリ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1e3a8a",
+  "theme_color": "#1e3a8a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "ja",
+  "dir": "ltr",
+  "categories": ["education", "utilities"],
+  "screenshots": []
+}

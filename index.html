@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marine Compass - 深江祭オリジナルアプリ</title>
+    
+    <!-- PWA対応 -->
+    <meta name="description" content="神戸大学深江祭の会場マップ、クイズラリー、スケジュールを提供するオフライン対応アプリ">
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo.jpg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Marine Compass">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container home">
+        <!-- Top Header -->
+        <div class="top-header">
+            <p>神戸大学 深江祭実行委員会</p>
+        </div>
+
+        <!-- Main Content with Centered Logo -->
+        <div class="home-content">
+            <div class="logo-container">
+                <img src="logo.jpg" alt="深江祭ロゴ" class="logo-large">
+                <h1 class="app-title-large">Marine Compass</h1>
+                <p class="subtitle-large">深江祭オリジナルアプリ</p>
+                
+                <!-- Quick Access Links -->
+                <div class="quick-access-subtle">
+                    <a href="stalls.html" class="quick-link-subtle">
+                        <span class="quick-link-icon">🍴</span>
+                        <span class="quick-link-text">模擬店</span>
+                    </a>
+                    <span class="quick-divider">|</span>
+                    <a href="stage.html" class="quick-link-subtle">
+                        <span class="quick-link-icon">♫</span>
+                        <span class="quick-link-text">ステージ</span>
+                    </a>
+                    <span class="quick-divider">|</span>
+                    <a href="labs.html" class="quick-link-subtle">
+                        <span class="quick-link-icon">📖</span>
+                        <span class="quick-link-text">研究室</span>
+                    </a>
+                    <span class="quick-divider">|</span>
+                    <a href="sponsors.html" class="quick-link-subtle">
+                        <span class="quick-link-icon">✦</span>
+                        <span class="quick-link-text">協賛</span>
+                    </a>
+                </div>
+                
+                <!-- Survey Link -->
+                <div class="survey-link-container">
+                    <a href="survey.html" class="survey-link-home">
+                        ✎ アンケートにご協力ください
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav">
+            <a href="map.html" class="bottom-nav-item">
+                <div class="nav-icon">⚓</div>
+                <div class="nav-label">マップ</div>
+            </a>
+
+            <a href="quiz.html" class="bottom-nav-item">
+                <div class="nav-icon">◈</div>
+                <div class="nav-label">クイズラリー</div>
+            </a>
+
+            <a href="schedule.html" class="bottom-nav-item">
+                <div class="nav-icon">◷</div>
+                <div class="nav-label">スケジュール</div>
+            </a>
+        </nav>
+    </div>
+    
+    <!-- Service Worker登録 -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker登録成功:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker登録失敗:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

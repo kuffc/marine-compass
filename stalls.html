@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模擬店 - Marine Compass</title>
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <a href="index.html" class="back-button">← 戻る</a>
+            <h2 class="page-title">模擬店</h2>
+        </header>
+
+        <!-- Food Stalls Content -->
+        <div class="content">
+            <div class="info-box">
+                <h3>🍴 模擬店エリアへようこそ</h3>
+                <p>深江祭では様々な模擬店が出店します。</p>
+                <p>お気に入りの一品を見つけてください！</p>
+                <p class="note">※ 各店舗をタップすると詳細が見れます</p>
+            </div>
+
+            <!-- カテゴリーフィルター -->
+            <div class="category-filter">
+                <button class="filter-button active" onclick="filterStalls('all')">すべて</button>
+                <button class="filter-button" onclick="filterStalls('food')">🍱 フード</button>
+                <button class="filter-button" onclick="filterStalls('drink')">🥤 ドリンク</button>
+                <button class="filter-button" onclick="filterStalls('sweets')">🍰 スイーツ</button>
+            </div>
+
+            <!-- 模擬店リスト -->
+            <div class="stalls-grid">
+                <!-- 模擬店カード例1 -->
+                <div class="stall-card" data-category="food" onclick="openStallDetail(1)">
+                    <div class="stall-image">
+                        <img src="stall-image-1.jpg" alt="焼きそば">
+                        <div class="stall-number">①</div>
+                    </div>
+                    <div class="stall-info">
+                        <h4 class="stall-name">特製焼きそば</h4>
+                        <p class="stall-team">〇〇サークル</p>
+                        <p class="stall-description">秘伝のソースで仕上げた絶品焼きそば。野菜たっぷりで栄養満点！</p>
+                        <div class="stall-details">
+                            <span class="stall-price">¥400</span>
+                            <span class="stall-location">📍 A-1</span>
+                        </div>
+                    </div>
+                    <div class="click-hint">タップして詳細を見る →</div>
+                </div>
+
+                <!-- 模擬店カード例2 -->
+                <div class="stall-card" data-category="drink" onclick="openStallDetail(2)">
+                    <div class="stall-image">
+                        <img src="stall-image-2.jpg" alt="タピオカドリンク">
+                        <div class="stall-number">②</div>
+                    </div>
+                    <div class="stall-info">
+                        <h4 class="stall-name">タピオカドリンク</h4>
+                        <p class="stall-team">〇〇研究室</p>
+                        <p class="stall-description">もちもち食感のタピオカが楽しめる人気ドリンク。5種類のフレーバーから選べます。</p>
+                        <div class="stall-details">
+                            <span class="stall-price">¥350</span>
+                            <span class="stall-location">📍 B-2</span>
+                        </div>
+                    </div>
+                    <div class="click-hint">タップして詳細を見る →</div>
+                </div>
+
+                <!-- 模擬店カード例3 -->
+                <div class="stall-card" data-category="food" onclick="openStallDetail(3)">
+                    <div class="stall-image">
+                        <img src="stall-image-3.jpg" alt="たこ焼き">
+                        <div class="stall-number">③</div>
+                    </div>
+                    <div class="stall-info">
+                        <h4 class="stall-name">大阪風たこ焼き</h4>
+                        <p class="stall-team">〇〇ゼミ</p>
+                        <p class="stall-description">外はカリッ、中はトロッの本格たこ焼き。ソース・しょうゆ・ポン酢から選べます。</p>
+                        <div class="stall-details">
+                            <span class="stall-price">¥300</span>
+                            <span class="stall-location">📍 A-3</span>
+                        </div>
+                    </div>
+                    <div class="click-hint">タップして詳細を見る →</div>
+                </div>
+
+                <!-- 模擬店カード例4 -->
+                <div class="stall-card" data-category="sweets" onclick="openStallDetail(4)">
+                    <div class="stall-image">
+                        <img src="stall-image-4.jpg" alt="クレープ">
+                        <div class="stall-number">④</div>
+                    </div>
+                    <div class="stall-info">
+                        <h4 class="stall-name">カラフルクレープ</h4>
+                        <p class="stall-team">〇〇部</p>
+                        <p class="stall-description">見た目も可愛いカラフルなクレープ。フルーツたっぷりで写真映え抜群！</p>
+                        <div class="stall-details">
+                            <span class="stall-price">¥450</span>
+                            <span class="stall-location">📍 C-1</span>
+                        </div>
+                    </div>
+                    <div class="click-hint">タップして詳細を見る →</div>
+                </div>
+
+                <!-- 模擬店カード例5 -->
+                <div class="stall-card" data-category="food" onclick="openStallDetail(5)">
+                    <div class="stall-image">
+                        <img src="stall-image-5.jpg" alt="カレー">
+                        <div class="stall-number">⑤</div>
+                    </div>
+                    <div class="stall-info">
+                        <h4 class="stall-name">スパイシーカレー</h4>
+                        <p class="stall-team">〇〇学生会</p>
+                        <p class="stall-description">本格スパイスを使った香り豊かなカレー。辛さは3段階から選べます。</p>
+                        <div class="stall-details">
+                            <span class="stall-price">¥500</span>
+                            <span class="stall-location">📍 A-5</span>
+                        </div>
+                    </div>
+                    <div class="click-hint">タップして詳細を見る →</div>
+                </div>
+
+                <!-- 模擬店カード例6 -->
+                <div class="stall-card" data-category="sweets" onclick="openStallDetail(6)">
+                    <div class="stall-image">
+                        <img src="stall-image-6.jpg" alt="かき氷">
+                        <div class="stall-number">⑥</div>
+                    </div>
+                    <div class="stall-info">
+                        <h4 class="stall-name">ふわふわかき氷</h4>
+                        <p class="stall-team">〇〇同好会</p>
+                        <p class="stall-description">雪のようなふわふわ食感のかき氷。季節のフルーツシロップが人気です。</p>
+                        <div class="stall-details">
+                            <span class="stall-price">¥380</span>
+                            <span class="stall-location">📍 C-3</span>
+                        </div>
+                    </div>
+                    <div class="click-hint">タップして詳細を見る →</div>
+                </div>
+            </div>
+
+            <!-- 注意事項 -->
+            <div class="info-box" style="margin-top: 2rem;">
+                <h3>ご利用にあたって</h3>
+                <ul class="instruction-list">
+                    <li>各模擬店の位置は会場マップをご確認ください</li>
+                    <li>価格は変更となる場合がございます</li>
+                    <li>売り切れの際はご了承ください</li>
+                    <li>アレルギー情報は各店舗にお問い合わせください</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stall Detail Modal -->
+    <div id="stallModal" class="modal" style="display: none;" onclick="closeStallDetail()">
+        <div class="modal-content detail-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modalStallName"></h3>
+                <button class="modal-close" onclick="closeStallDetail()">×</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-team" id="modalStallTeam"></p>
+                <p class="modal-location" id="modalStallLocation"></p>
+                <h4 class="detail-section-title">メニュー詳細</h4>
+                <p class="modal-description" id="modalStallDescription"></p>
+                <h4 class="detail-section-title">価格</h4>
+                <p class="modal-price" id="modalStallPrice"></p>
+                <h4 class="detail-section-title">おすすめポイント</h4>
+                <ul class="modal-topics" id="modalStallFeatures"></ul>
+                <div id="modalAllergyInfo"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const stallData = {
+            1: {
+                name: '特製焼きそば',
+                team: '出店：〇〇サークル',
+                location: '📍 会場：A-1エリア',
+                description: '秘伝のソースで仕上げた絶品焼きそば。創業以来変わらぬ製法で、野菜たっぷり、麺はもちもち食感。地元の新鮮野菜を使用し、栄養バランスも抜群です。',
+                price: '¥400（通常）/ ¥500（大盛り）',
+                features: [
+                    '秘伝のソースは創業以来のレシピ',
+                    '地元産の新鮮野菜をたっぷり使用',
+                    'もちもち太麺で食べ応え抜群',
+                    '大盛りは通常の1.5倍の量'
+                ],
+                allergyInfo: 'アレルギー：小麦、大豆'
+            },
+            2: {
+                name: 'タピオカドリンク',
+                team: '出店：〇〇研究室',
+                location: '📍 会場：B-2エリア',
+                description: 'もちもち食感のタピオカが楽しめる人気ドリンク。タピオカは毎朝手作りで、常に新鮮な状態でご提供します。5種類のフレーバーからお選びいただけます。',
+                price: '¥350（Mサイズ）/ ¥450（Lサイズ）',
+                features: [
+                    'タピオカは毎朝手作りで新鮮',
+                    '5種類のフレーバー（ミルクティー、マンゴー、抹茶、イチゴ、黒糖）',
+                    '氷の量・甘さを調整可能',
+                    'プラスチックフリーのストロー使用'
+                ],
+                allergyInfo: 'アレルギー：乳（ミルクティー、イチゴ）'
+            },
+            3: {
+                name: '大阪風たこ焼き',
+                team: '出店：〇〇ゼミ',
+                location: '📍 会場：A-3エリア',
+                description: '外はカリッ、中はトロッの本格たこ焼き。大阪出身のメンバーが本場の味を再現。たこは大きめカットで食べ応え満点。3種類のソースから選べます。',
+                price: '¥300（8個入り）',
+                features: [
+                    '外はカリッ、中はトロトロの食感',
+                    '大きめカットのたこで食べ応え抜群',
+                    '3種類のソース（ソース、しょうゆ、ポン酢）',
+                    '青のり、かつお節は追加無料'
+                ],
+                allergyInfo: 'アレルギー：小麦、卵、魚介類'
+            },
+            4: {
+                name: 'カラフルクレープ',
+                team: '出店：〇〇部',
+                location: '📍 会場：C-1エリア',
+                description: '見た目も可愛いカラフルなクレープ。SNS映え間違いなし！季節のフルーツをたっぷり使用し、生クリームとの相性も抜群。全10種類から選べます。',
+                price: '¥450〜¥550（トッピングにより変動）',
+                features: [
+                    '全10種類の豊富なバリエーション',
+                    '季節のフルーツをたっぷり使用',
+                    '写真映え抜群のカラフルな見た目',
+                    '追加トッピング可能（¥50〜¥100）'
+                ],
+                allergyInfo: 'アレルギー：小麦、卵、乳'
+            },
+            5: {
+                name: 'スパイシーカレー',
+                team: '出店：〇〇学生会',
+                location: '📍 会場：A-5エリア',
+                description: '本格スパイスを使った香り豊かなカレー。10種類以上のスパイスをブレンドし、深みのある味わいに仕上げました。辛さは3段階から選べます。',
+                price: '¥500（ライス付き）',
+                features: [
+                    '10種類以上のスパイスを独自ブレンド',
+                    '辛さ3段階（マイルド、中辛、激辛）',
+                    'ライスは国産米を使用',
+                    'トッピング追加可能（チーズ、卵など）'
+                ],
+                allergyInfo: 'アレルギー：乳（チーズトッピングのみ）'
+            },
+            6: {
+                name: 'ふわふわかき氷',
+                team: '出店：〇〇同好会',
+                location: '📍 会場：C-3エリア',
+                description: '雪のようなふわふわ食感のかき氷。特殊な機械で削った氷は、口の中でとろける新食感。季節のフルーツシロップが人気です。',
+                price: '¥380（レギュラー）/ ¥480（プレミアム）',
+                features: [
+                    '特殊な機械で作る雪のようなふわふわ食感',
+                    '季節のフルーツシロップ（イチゴ、マンゴー、抹茶、レモン）',
+                    'プレミアムはフルーツトッピング付き',
+                    '練乳追加無料'
+                ],
+                allergyInfo: 'アレルギー：乳（練乳使用時のみ）'
+            }
+        };
+
+        function openStallDetail(stallId) {
+            const stall = stallData[stallId];
+            document.getElementById('modalStallName').textContent = stall.name;
+            document.getElementById('modalStallTeam').textContent = stall.team;
+            document.getElementById('modalStallLocation').textContent = stall.location;
+            document.getElementById('modalStallDescription').textContent = stall.description;
+            document.getElementById('modalStallPrice').textContent = stall.price;
+            
+            const featuresList = document.getElementById('modalStallFeatures');
+            featuresList.innerHTML = '';
+            stall.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                featuresList.appendChild(li);
+            });
+            
+            const allergyDiv = document.getElementById('modalAllergyInfo');
+            if (stall.allergyInfo) {
+                allergyDiv.innerHTML = '<h4 class="detail-section-title">アレルギー情報</h4><p class="modal-allergy">' + stall.allergyInfo + '</p>';
+            } else {
+                allergyDiv.innerHTML = '';
+            }
+            
+            document.getElementById('stallModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeStallDetail() {
+            document.getElementById('stallModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Category filter function
+        function filterStalls(category) {
+            const stalls = document.querySelectorAll('.stall-card');
+            const buttons = document.querySelectorAll('.filter-button');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            stalls.forEach(stall => {
+                if (category === 'all' || stall.dataset.category === category) {
+                    stall.style.display = 'block';
+                } else {
+                    stall.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

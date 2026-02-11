@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>スケジュール - Marine Compass</title>
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <a href="index.html" class="back-button">← 戻る</a>
+            <h2 class="page-title">スケジュール</h2>
+        </header>
+
+        <!-- Schedule Content -->
+        <div class="content">
+            <div class="info-box">
+                <h3>◷ タイムテーブル</h3>
+                <p>屋外ステージで様々なイベントを開催します。</p>
+                <p class="note">※ イベントをタップすると詳細が見れます</p>
+            </div>
+
+            <!-- Day 1 Schedule -->
+            <div class="schedule-day">
+                <h3 class="day-title">1日目　5月23日(土)</h3>
+                
+                <!-- タイムスロット -->
+                <div class="time-slot-single">
+                    <div class="event-card-single venue-outdoor" onclick="openEventDetail('band1')">
+                        <div class="time-label">11:00</div>
+                        <div class="event-content">
+                            <div class="event-title">軽音楽部ライブ</div>
+                            <div class="event-performer">〇〇バンド</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="time-slot-single">
+                    <div class="event-card-single venue-outdoor" onclick="openEventDetail('comedy')">
+                        <div class="time-label">13:00</div>
+                        <div class="event-content">
+                            <div class="event-title">お笑いライブ</div>
+                            <div class="event-performer">学生芸人</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="time-slot-single">
+                    <div class="event-card-single venue-outdoor" onclick="openEventDetail('bingo')">
+                        <div class="time-label">15:00</div>
+                        <div class="event-content">
+                            <div class="event-title">ビンゴ大会</div>
+                            <div class="event-performer">実行委員会</div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="note">※ 時間は変更となる場合がございます</p>
+            </div>
+
+            <!-- Day 2 Schedule -->
+            <div class="schedule-day">
+                <h3 class="day-title">2日目　5月24日(日)</h3>
+                
+                <div class="time-slot-single">
+                    <div class="event-card-single venue-outdoor" onclick="openEventDetail('band2')">
+                        <div class="time-label">10:00</div>
+                        <div class="event-content">
+                            <div class="event-title">軽音楽部ライブ</div>
+                            <div class="event-performer">〇〇バンド</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="time-slot-single">
+                    <div class="event-card-single venue-outdoor" onclick="openEventDetail('dancebattle')">
+                        <div class="time-label">12:00</div>
+                        <div class="event-content">
+                            <div class="event-title">ダンスバトル</div>
+                            <div class="event-performer">各サークル</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="time-slot-single">
+                    <div class="event-card-single venue-outdoor" onclick="openEventDetail('finale')">
+                        <div class="time-label">14:00</div>
+                        <div class="event-content">
+                            <div class="event-title">フィナーレライブ</div>
+                            <div class="event-performer">ゲストアーティスト</div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="note">※ 時間は変更となる場合がございます</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="quick-links-box">
+                <h3>関連情報</h3>
+                <div class="quick-links">
+                    <a href="stage.html" class="link-card">
+                        <span class="link-icon">♫</span>
+                        <span class="link-text">出演団体</span>
+                    </a>
+                    <a href="stalls.html" class="link-card">
+                        <span class="link-icon">🍴</span>
+                        <span class="link-text">模擬店</span>
+                    </a>
+                    <a href="labs.html" class="link-card">
+                        <span class="link-icon">📖</span>
+                        <span class="link-text">研究室公開</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Detail Modal -->
+    <div id="eventModal" class="modal" style="display: none;" onclick="closeEventDetail()">
+        <div class="modal-content detail-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modalEventTitle"></h3>
+                <button class="modal-close" onclick="closeEventDetail()">×</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-time" id="modalEventTime"></p>
+                <p class="modal-venue" id="modalEventVenue"></p>
+                <h4 class="detail-section-title">出演</h4>
+                <p class="modal-performer" id="modalEventPerformer"></p>
+                <h4 class="detail-section-title">内容</h4>
+                <p class="modal-description" id="modalEventDescription"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="schedule.js"></script>
+</body>
+</html>

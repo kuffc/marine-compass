@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ステージ企画 - Marine Compass</title>
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <a href="index.html" class="back-button">← 戻る</a>
+            <h2 class="page-title">ステージ企画</h2>
+        </header>
+
+        <!-- Stage Content -->
+        <div class="content">
+            <div class="info-box">
+                <h3>♫ ステージ企画のご案内</h3>
+                <p>講堂と屋外ステージで様々なパフォーマンスを披露します。</p>
+                <p>詳細なタイムテーブルはスケジュールページをご確認ください。</p>
+                <p class="note">※ 各団体をタップすると詳細が見れます</p>
+            </div>
+
+            <!-- 出演団体リスト -->
+            <div class="performers-list">
+                <!-- パフォーマー1 -->
+                <div class="performer-card" onclick="openPerformerDetail(1)">
+                    <div class="performer-image">
+                        <img src="performer-1.jpg" alt="団体名">
+                        <div class="performer-category">音楽</div>
+                    </div>
+                    <div class="performer-info">
+                        <h4 class="performer-name">〇〇軽音楽部</h4>
+                        <p class="performer-venue">📍 屋外ステージ</p>
+                        <p class="performer-description">
+                            人気のロックバンド編成で、懐かしの名曲から最新ヒット曲まで幅広く演奏します。
+                        </p>
+                    </div>
+                    <div class="click-hint">タップして詳細を見る →</div>
+                </div>
+
+                <!-- パフォーマー2 -->
+                <div class="performer-card" onclick="openPerformerDetail(2)">
+                    <div class="performer-image">
+                        <img src="performer-2.jpg" alt="団体名">
+                        <div class="performer-category">ダンス</div>
+                    </div>
+                    <div class="performer-info">
+                        <h4 class="performer-name">〇〇ダンスサークル</h4>
+                        <p class="performer-venue">📍 講堂</p>
+                        <p class="performer-description">
+                            迫力あるヒップホップダンスと華やかなジャズダンスのコラボレーション。
+                        </p>
+                    </div>
+                    <div class="click-hint">タップして詳細を見る →</div>
+                </div>
+
+                <!-- パフォーマー3 -->
+                <div class="performer-card" onclick="openPerformerDetail(3)">
+                    <div class="performer-image">
+                        <img src="performer-3.jpg" alt="団体名">
+                        <div class="performer-category">音楽</div>
+                    </div>
+                    <div class="performer-info">
+                        <h4 class="performer-name">アカペラサークル Harmony</h4>
+                        <p class="performer-venue">📍 講堂</p>
+                        <p class="performer-description">
+                            楽器を使わない美しいハーモニーで、心に響く名曲をお届けします。
+                        </p>
+                    </div>
+                    <div class="click-hint">タップして詳細を見る →</div>
+                </div>
+
+                <!-- パフォーマー4 -->
+                <div class="performer-card" onclick="openPerformerDetail(4)">
+                    <div class="performer-image">
+                        <img src="performer-4.jpg" alt="団体名">
+                        <div class="performer-category">お笑い</div>
+                    </div>
+                    <div class="performer-info">
+                        <h4 class="performer-name">お笑いライブ</h4>
+                        <p class="performer-venue">📍 屋外ステージ</p>
+                        <p class="performer-description">
+                            学生芸人たちが繰り広げる爆笑必至のお笑いライブ。
+                        </p>
+                    </div>
+                    <div class="click-hint">タップして詳細を見る →</div>
+                </div>
+            </div>
+
+            <!-- 委員募集メッセージ -->
+            <div class="recruitment-box">
+                <h3>🌊 深江祭実行委員会 委員募集中！</h3>
+                <p class="recruitment-text">
+                    深江祭を一緒に盛り上げてくれる仲間を募集しています。<br>
+                    企画・運営・広報など、様々な役割があります。<br>
+                    学部・学年問わず、やる気のある方大歓迎！
+                </p>
+                <div class="recruitment-details">
+                    <p><strong>活動内容：</strong>イベント企画、会場設営、広報活動、当日運営など</p>
+                    <p><strong>募集期間：</strong>随時募集中</p>
+                    <p><strong>お問い合わせ：</strong>深江祭実行委員会（大学会館3階中集会室）</p>
+                </div>
+                <p class="recruitment-cta">
+                    ✉️ お問い合わせは fukae.festival.committee@gmail.com まで
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="quick-links-box">
+                <h3>関連情報</h3>
+                <div class="quick-links">
+                    <a href="schedule.html" class="link-card">
+                        <span class="link-icon">◷</span>
+                        <span class="link-text">タイムテーブル</span>
+                    </a>
+                    <a href="stalls.html" class="link-card">
+                        <span class="link-icon">🍴</span>
+                        <span class="link-text">模擬店</span>
+                    </a>
+                    <a href="labs.html" class="link-card">
+                        <span class="link-icon">📖</span>
+                        <span class="link-text">研究室公開</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performer Detail Modal -->
+    <div id="performerModal" class="modal" style="display: none;" onclick="closePerformerDetail()">
+        <div class="modal-content detail-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modalPerformerName"></h3>
+                <button class="modal-close" onclick="closePerformerDetail()">×</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-category" id="modalPerformerCategory"></p>
+                <p class="modal-venue" id="modalPerformerVenue"></p>
+                <h4 class="detail-section-title">団体紹介</h4>
+                <p class="modal-description" id="modalPerformerDescription"></p>
+                <h4 class="detail-section-title">パフォーマンス内容</h4>
+                <ul class="modal-topics" id="modalPerformerContent"></ul>
+                <h4 class="detail-section-title">出演予定</h4>
+                <p class="modal-schedule" id="modalPerformerSchedule"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const performerData = {
+            1: {
+                name: '〇〇軽音楽部',
+                category: 'ジャンル：ロック・ポップス',
+                venue: '📍 会場：屋外ステージ',
+                description: '創部30年の歴史を持つ軽音楽部。現在は5つのバンドが活動中。懐かしの名曲から最新ヒット曲まで、幅広いレパートリーで会場を盛り上げます。学生だけでなく、幅広い年齢層に楽しんでいただける選曲を心がけています。',
+                content: [
+                    '90年代J-POPメドレー（スピッツ、Mr.Children等）',
+                    '最新ヒット曲カバー（YOASOBI、Adoなど）',
+                    '洋楽ロックナンバー（Queen、Oasisなど）',
+                    'オリジナル曲も披露予定'
+                ],
+                schedule: '1日目 11:00-11:45 / 2日目 10:00-10:45'
+            },
+            2: {
+                name: '〇〇ダンスサークル',
+                category: 'ジャンル：ヒップホップ・ジャズダンス',
+                venue: '📍 会場：講堂',
+                description: '創部10年のダンスサークル。ヒップホップとジャズダンスを中心に活動しています。全国大会出場経験もあり、息の合ったチームワークと迫力のパフォーマンスが自慢です。今回は新作振り付けを含む、スペシャルステージをお届けします。',
+                content: [
+                    'ヒップホップダンスメドレー（約7分）',
+                    'ジャズダンス「月の光」（約5分）',
+                    '全員参加の大迫力フィナーレ',
+                    '一部観客参加型のコーナーあり'
+                ],
+                schedule: '1日目 13:00-13:45'
+            },
+            3: {
+                name: 'アカペラサークル Harmony',
+                category: 'ジャンル：アカペラ・コーラス',
+                venue: '📍 会場：講堂',
+                description: '人の声だけで奏でる美しいハーモニー。楽器を一切使わず、ボイスパーカッション、ベース、コーラスが織りなす音楽の世界をお楽しみください。J-POPからジャズスタンダードまで、幅広いジャンルに挑戦しています。',
+                content: [
+                    'J-POPヒット曲メドレー',
+                    'ジャズスタンダード「Fly Me to the Moon」',
+                    'ディズニーメドレー',
+                    '会場全体で歌える名曲コーナー'
+                ],
+                schedule: '1日目 11:00-11:30'
+            },
+            4: {
+                name: 'お笑いライブ',
+                category: 'ジャンル：コント・漫才・ピン芸',
+                venue: '📍 会場：屋外ステージ',
+                description: '学内で活躍する学生芸人たちが集結！コント、漫才、ピン芸など、バラエティ豊かなネタで会場を笑いの渦に巻き込みます。中には学外の大会で賞を取った実力派も。笑いあり、時々涙あり（笑いすぎて）のお笑いライブです。',
+                content: [
+                    'コント「深江祭あるある」',
+                    '漫才3組（各5分）',
+                    'ピン芸人によるフリートーク',
+                    '即興コント対決'
+                ],
+                schedule: '1日目 13:00-13:30'
+            }
+        };
+
+        function openPerformerDetail(performerId) {
+            const performer = performerData[performerId];
+            document.getElementById('modalPerformerName').textContent = performer.name;
+            document.getElementById('modalPerformerCategory').textContent = performer.category;
+            document.getElementById('modalPerformerVenue').textContent = performer.venue;
+            document.getElementById('modalPerformerDescription').textContent = performer.description;
+            
+            const contentList = document.getElementById('modalPerformerContent');
+            contentList.innerHTML = '';
+            performer.content.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                contentList.appendChild(li);
+            });
+            
+            document.getElementById('modalPerformerSchedule').textContent = performer.schedule;
+            
+            document.getElementById('performerModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePerformerDetail() {
+            document.getElementById('performerModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>

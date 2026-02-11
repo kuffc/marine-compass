@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学術企画（研究室公開） - Marine Compass</title>
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <a href="index.html" class="back-button">← 戻る</a>
+            <h2 class="page-title">学術企画</h2>
+        </header>
+
+        <!-- Labs Content -->
+        <div class="content">
+            <div class="info-box">
+                <h3>📖 研究室公開のご案内</h3>
+                <p>神戸大学海洋政策科学部の研究室を公開します。</p>
+                <p>最先端の研究をぜひご覧ください。</p>
+            </div>
+
+            <!-- 研究室リスト -->
+            <div class="labs-list">
+                <!-- 研究室1 -->
+                <div class="lab-card" onclick="openLabDetail(1)">
+                    <div class="lab-header">
+                        <h4 class="lab-name">海洋環境研究室</h4>
+                        <span class="lab-location">📍 3号館 301</span>
+                    </div>
+                    <div class="lab-info">
+                        <p class="lab-professor">担当：〇〇教授</p>
+                        <p class="lab-description">
+                            海洋環境の保全と持続可能な利用について研究しています。
+                            海洋プラスチック問題や気候変動が海に与える影響などを調査。
+                        </p>
+                        <div class="lab-highlights">
+                            <span class="lab-tag">🔬 実験デモあり</span>
+                            <span class="lab-tag">🎥 映像展示</span>
+                        </div>
+                    </div>
+                    <div class="click-hint">タップして詳細を見る →</div>
+                </div>
+
+                <!-- 研究室2 -->
+                <div class="lab-card" onclick="openLabDetail(2)">
+                    <div class="lab-header">
+                        <h4 class="lab-name">海洋政策研究室</h4>
+                        <span class="lab-location">📍 3号館 305</span>
+                    </div>
+                    <div class="lab-info">
+                        <p class="lab-professor">担当：〇〇准教授</p>
+                        <p class="lab-description">
+                            国際的な海洋政策や海洋法について研究。
+                            持続可能な漁業管理や海洋資源の保護政策を分析しています。
+                        </p>
+                        <div class="lab-highlights">
+                            <span class="lab-tag">📊 研究発表</span>
+                            <span class="lab-tag">💬 質問コーナー</span>
+                        </div>
+                    </div>
+                    <div class="click-hint">タップして詳細を見る →</div>
+                </div>
+
+                <!-- 研究室3 -->
+                <div class="lab-card" onclick="openLabDetail(3)">
+                    <div class="lab-header">
+                        <h4 class="lab-name">海洋生物研究室</h4>
+                        <span class="lab-location">📍 3号館 308</span>
+                    </div>
+                    <div class="lab-info">
+                        <p class="lab-professor">担当：〇〇教授</p>
+                        <p class="lab-description">
+                            海洋生物の生態や多様性について研究。
+                            深海生物や微生物の生態系における役割を解明しています。
+                        </p>
+                        <div class="lab-highlights">
+                            <span class="lab-tag">🐠 標本展示</span>
+                            <span class="lab-tag">🔬 顕微鏡体験</span>
+                        </div>
+                    </div>
+                    <div class="click-hint">タップして詳細を見る →</div>
+                </div>
+
+                <!-- 研究室4 -->
+                <div class="lab-card" onclick="openLabDetail(4)">
+                    <div class="lab-header">
+                        <h4 class="lab-name">海洋工学研究室</h4>
+                        <span class="lab-location">📍 3号館 312</span>
+                    </div>
+                    <div class="lab-info">
+                        <p class="lab-professor">担当：〇〇准教授</p>
+                        <p class="lab-description">
+                            海洋エネルギーや海洋構造物の設計について研究。
+                            洋上風力発電や波力発電などの再生可能エネルギー開発に取り組んでいます。
+                        </p>
+                        <div class="lab-highlights">
+                            <span class="lab-tag">⚙️ 模型展示</span>
+                            <span class="lab-tag">🎮 シミュレーター体験</span>
+                        </div>
+                    </div>
+                    <div class="click-hint">タップして詳細を見る →</div>
+                </div>
+
+                <!-- 研究室5 -->
+                <div class="lab-card" onclick="openLabDetail(5)">
+                    <div class="lab-header">
+                        <h4 class="lab-name">海洋データサイエンス研究室</h4>
+                        <span class="lab-location">📍 3号館 315</span>
+                    </div>
+                    <div class="lab-info">
+                        <p class="lab-professor">担当：〇〇助教</p>
+                        <p class="lab-description">
+                            AIやビッグデータを活用した海洋研究。
+                            衛星データから海洋環境を解析し、将来予測を行っています。
+                        </p>
+                        <div class="lab-highlights">
+                            <span class="lab-tag">💻 データ可視化</span>
+                            <span class="lab-tag">🤖 AI技術紹介</span>
+                        </div>
+                    </div>
+                    <div class="click-hint">タップして詳細を見る →</div>
+                </div>
+            </div>
+
+            <!-- 見学の注意事項 -->
+            <div class="info-box" style="margin-top: 2rem;">
+                <h3>見学にあたって</h3>
+                <ul class="instruction-list">
+                    <li>各研究室は随時見学可能です（10:00〜16:00）</li>
+                    <li>研究内容について気軽に質問してください</li>
+                    <li>写真撮影は各研究室の指示に従ってください</li>
+                    <li>展示物・機器には触れないようお願いします（体験可のものを除く）</li>
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="quick-links-box">
+                <h3>関連情報</h3>
+                <div class="quick-links">
+                    <a href="map.html" class="link-card">
+                        <span class="link-icon">⚓</span>
+                        <span class="link-text">会場マップ</span>
+                    </a>
+                    <a href="stage.html" class="link-card">
+                        <span class="link-icon">♫</span>
+                        <span class="link-text">ステージ企画</span>
+                    </a>
+                    <a href="stalls.html" class="link-card">
+                        <span class="link-icon">🍴</span>
+                        <span class="link-text">模擬店</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lab Detail Modal -->
+    <div id="labModal" class="modal" style="display: none;" onclick="closeLabDetail()">
+        <div class="modal-content detail-modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modalLabName"></h3>
+                <button class="modal-close" onclick="closeLabDetail()">×</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-location" id="modalLabLocation"></p>
+                <p class="modal-professor" id="modalLabProfessor"></p>
+                <h4 class="detail-section-title">研究内容</h4>
+                <p class="modal-description" id="modalLabDescription"></p>
+                <h4 class="detail-section-title">主な研究テーマ</h4>
+                <ul class="modal-topics" id="modalLabTopics"></ul>
+                <h4 class="detail-section-title">体験できること</h4>
+                <div class="modal-highlights" id="modalLabHighlights"></div>
+                <h4 class="detail-section-title">見学時間</h4>
+                <p class="modal-hours">10:00〜16:00（随時見学可）</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const labData = {
+            1: {
+                name: '海洋環境研究室',
+                location: '📍 3号館 301号室',
+                professor: '担当：〇〇教授',
+                description: '海洋環境の保全と持続可能な利用について、フィールド調査と実験室での分析を組み合わせて研究しています。特に海洋プラスチック汚染や気候変動が海洋生態系に与える影響について、最新の科学技術を用いて解明に取り組んでいます。',
+                topics: [
+                    '海洋マイクロプラスチックの分布調査',
+                    '気候変動による海洋酸性化の影響評価',
+                    'サンゴ礁保全のための生態学的研究',
+                    '沿岸域の生物多様性モニタリング'
+                ],
+                highlights: ['🔬 海水サンプルの分析実験デモ', '🎥 深海探査の映像展示', '📊 研究データの可視化展示']
+            },
+            2: {
+                name: '海洋政策研究室',
+                location: '📍 3号館 305号室',
+                professor: '担当：〇〇准教授',
+                description: '国際的な海洋政策、海洋法、漁業管理について研究しています。持続可能な海洋資源の利用を実現するための政策提言や、国際協力の枠組みについて分析を行っています。',
+                topics: [
+                    '排他的経済水域における資源管理政策',
+                    '国際漁業協定の効果分析',
+                    '海洋プラスチック規制の国際比較',
+                    '沿岸コミュニティと海洋資源'
+                ],
+                highlights: ['📊 政策研究の成果発表', '💬 学生との質問コーナー', '📚 関連資料の展示']
+            },
+            3: {
+                name: '海洋生物研究室',
+                location: '📍 3号館 308号室',
+                professor: '担当：〇〇教授',
+                description: '海洋生物の生態、行動、多様性について研究しています。深海から浅海まで、様々な海洋環境に生息する生物の適応メカニズムや生態系における役割を解明しています。',
+                topics: [
+                    '深海生物の生態と適応機構',
+                    '海洋微生物の多様性と機能',
+                    '魚類の回遊行動の解析',
+                    '海藻類の生態と利用可能性'
+                ],
+                highlights: ['🐠 深海生物の標本展示', '🔬 プランクトンの顕微鏡観察体験', '🎥 水中撮影映像の上映']
+            },
+            4: {
+                name: '海洋工学研究室',
+                location: '📍 3号館 312号室',
+                professor: '担当：〇〇准教授',
+                description: '海洋再生可能エネルギーの開発と海洋構造物の設計について研究しています。洋上風力発電、波力発電、潮流発電などの技術開発に取り組んでいます。',
+                topics: [
+                    '洋上風力発電システムの最適設計',
+                    '波力発電装置の性能評価',
+                    '海洋構造物の耐久性シミュレーション',
+                    '海底ケーブルの敷設技術'
+                ],
+                highlights: ['⚙️ 洋上風力発電の模型展示', '🎮 波力発電シミュレーター体験', '💻 設計ソフトウェアのデモ']
+            },
+            5: {
+                name: '海洋データサイエンス研究室',
+                location: '📍 3号館 315号室',
+                professor: '担当：〇〇助教',
+                description: 'AI、機械学習、ビッグデータ解析を活用した海洋研究を行っています。衛星データや観測データを統合し、海洋環境の現状把握と将来予測に取り組んでいます。',
+                topics: [
+                    '衛星データによる海洋環境モニタリング',
+                    '機械学習を用いた海況予測',
+                    '海洋ビッグデータの統合解析',
+                    'AI による海洋生物の自動識別'
+                ],
+                highlights: ['💻 リアルタイムデータ可視化', '🤖 AI技術のデモンストレーション', '📊 インタラクティブなデータ探索']
+            }
+        };
+
+        function openLabDetail(labId) {
+            const lab = labData[labId];
+            document.getElementById('modalLabName').textContent = lab.name;
+            document.getElementById('modalLabLocation').textContent = lab.location;
+            document.getElementById('modalLabProfessor').textContent = lab.professor;
+            document.getElementById('modalLabDescription').textContent = lab.description;
+            
+            const topicsList = document.getElementById('modalLabTopics');
+            topicsList.innerHTML = '';
+            lab.topics.forEach(topic => {
+                const li = document.createElement('li');
+                li.textContent = topic;
+                topicsList.appendChild(li);
+            });
+            
+            const highlightsDiv = document.getElementById('modalLabHighlights');
+            highlightsDiv.innerHTML = '';
+            lab.highlights.forEach(highlight => {
+                const span = document.createElement('span');
+                span.className = 'lab-tag';
+                span.textContent = highlight;
+                highlightsDiv.appendChild(span);
+            });
+            
+            document.getElementById('labModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLabDetail() {
+            document.getElementById('labModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>

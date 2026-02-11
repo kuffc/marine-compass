@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>クイズラリー - Marine Compass</title>
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <a href="index.html" class="back-button">← 戻る</a>
+            <h2 class="page-title">クイズラリー</h2>
+        </header>
+
+        <!-- Quiz Content -->
+        <div class="content">
+            <!-- Instructions -->
+            <div class="info-box">
+                <h3>◈ クイズラリーの遊び方</h3>
+                <ol class="instruction-list">
+                    <li>会場内の6箇所のポイントを探そう</li>
+                    <li>各ポイントに書かれた番号のボタンをタップ</li>
+                    <li>クイズに答えよう</li>
+                    <li>6問すべて正解で景品ゲット！</li>
+                </ol>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <a href="map.html" class="map-link-button">
+                        ⚓ ポイントの場所を確認
+                    </a>
+                </div>
+            </div>
+
+            <!-- Progress Display -->
+            <div class="progress-box">
+                <h3>進捗状況</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+                <p class="progress-text">
+                    <span id="correctCount">0</span> / 6 問正解
+                </p>
+            </div>
+
+            <!-- Quiz Point Buttons -->
+            <div class="quiz-points">
+                <h3>クイズポイント</h3>
+                <div class="point-grid">
+                    <button class="point-button" onclick="openQuiz(1)">
+                        <span class="point-number">①</span>
+                        <span class="point-status" id="status1">未回答</span>
+                    </button>
+                    <button class="point-button" onclick="openQuiz(2)">
+                        <span class="point-number">②</span>
+                        <span class="point-status" id="status2">未回答</span>
+                    </button>
+                    <button class="point-button" onclick="openQuiz(3)">
+                        <span class="point-number">③</span>
+                        <span class="point-status" id="status3">未回答</span>
+                    </button>
+                    <button class="point-button" onclick="openQuiz(4)">
+                        <span class="point-number">④</span>
+                        <span class="point-status" id="status4">未回答</span>
+                    </button>
+                    <button class="point-button" onclick="openQuiz(5)">
+                        <span class="point-number">⑤</span>
+                        <span class="point-status" id="status5">未回答</span>
+                    </button>
+                    <button class="point-button" onclick="openQuiz(6)">
+                        <span class="point-number">⑥</span>
+                        <span class="point-status" id="status6">未回答</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Modal -->
+            <div id="quizModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="quizTitle">クイズポイント ①</h3>
+                        <button class="close-button" onclick="closeQuiz()">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="question" id="question">問題文がここに表示されます</p>
+                        <div class="choices" id="choices">
+                            <!-- Choices will be inserted here by JavaScript -->
+                        </div>
+                        <div id="result" class="result-message"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completion Modal -->
+            <div id="completionModal" class="modal">
+                <div class="modal-content completion">
+                    <div class="modal-header">
+                        <h3>◈ 全問正解おめでとう！</h3>
+                    </div>
+                    <div class="modal-body">
+                        <p class="completion-message">
+                            6問すべてに正解しました！<br>
+                            この画面を景品交換所のスタッフに見せてください。
+                        </p>
+                        <div class="completion-logo">
+                            <img src="logo.jpg" alt="深江祭ロゴ" style="width: 150px;">
+                        </div>
+                        <button class="button-primary" onclick="closeCompletion()">閉じる</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="quiz.js"></script>
+</body>
+</html>
